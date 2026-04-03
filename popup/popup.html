@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 220px;
+      padding: 4px;
+      background: #0f0f0f;
+      color: #e8e8e8;
+      font-family: 'DM Mono', monospace;
+    }
+
+    #wrapper {
+      padding: 16px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      transition: border-color 0.2s;
+    }
+
+    #wrapper.enabled {
+      border-color: #7fff6e;
+    }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 16px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 500;
+      color: #888;
+      transition: color 0.2s;
+    }
+
+    .status.on { color: #7fff6e; }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle input { display: none; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #2a2a2a;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.25s;
+      border: 1px solid #333;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 2px;
+      background: #555;
+      border-radius: 50%;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    input:checked + .slider {
+      background: #1a2e1a;
+      border-color: #4a8a42;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(19px);
+      background: #7fff6e;
+    }
+
+    #pickerBtn {
+      display: none;
+      width: 100%;
+      padding: 8px;
+      background: #2a2a2a;
+      color: #e8e8e8;
+      border: 1px solid #444;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-align: center;
+    }
+
+    #pickerBtn.active {
+      background: #7fff6e;
+      color: #000;
+      border-color: #7fff6e;
+    }
+
+    #pickerBtn.visible {
+      display: block;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 10px;
+      color: #888;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="wrapper">
+    <div class="label">Copy Unlocker</div>
+    <div class="row">
+      <span class="status" id="statusText">off</span>
+      <label class="toggle">
+        <input type="checkbox" id="toggleBtn" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button id="pickerBtn">🖱 Pick element</button>
+
+    <div class="hint" id="hint">Enable to allow text selection on this page.</div>
+    <script src="popup.js"></script>
+  </div>
+</body>
+</html>
